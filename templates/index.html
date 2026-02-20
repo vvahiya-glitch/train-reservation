@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Train Ticket System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav-row">
+            <div class="brand">RailEase</div>
+            <nav class="nav">
+                <a href="/">Home</a>
+                <a href="/about">About</a>
+                <a href="/contact">Contact</a>
+            </nav>
+        </div>
+        <div class="hero container">
+            <h1 class="hero-title">Simple, fast, and reliable train ticket booking</h1>
+            <p class="hero-sub">Book or search tickets in seconds. Responsive design and smooth animations for a better experience.</p>
+        </div>
+    </header>
+
+    <main class="container main-grid">
+        <section class="card">
+            <h2>Book Ticket</h2>
+            <form id="bookingForm" class="form" action="/book" method="post">
+                <label>Name<input type="text" name="name" required></label>
+                <label>From<input type="text" name="source" required></label>
+                <label>To<input type="text" name="destination" required></label>
+                <label>Type
+                    <select name="type" required>
+                        <option value="General">General</option>
+                        <option value="Tatkal">Tatkal</option>
+                    </select>
+                </label>
+                <button class="btn primary" type="submit">Book Ticket</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Search Ticket</h2>
+            <form id="searchForm" class="form" action="/search" method="post">
+                <label>Enter PNR<input type="number" name="pnr" required min="100000" max="999999" title="Enter a 6-digit PNR"></label>
+                <button class="btn" type="submit">Search</button>
+            </form>
+            <p class="muted">PNR is 6 digits (generated after booking).</p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div>© <span id="year"></span> RailEase · Built for learning</div>
+        </div>
+    </footer>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact · RailEase</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header class="site-header small">
+        <div class="container nav-row">
+            <div class="brand">RailEase</div>
+            <nav class="nav">
+                <a href="/">Home</a>
+                <a href="/about">About</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container content-card">
+        <h1>Contact</h1>
+        {% if sent %}
+            <p class="success">Thanks, {{ name }} — your message was received (demo app).</p>
+        {% else %}
+            <p>Send us a message (demo app — messages are not stored).</p>
+            <form action="/contact" method="post" class="form">
+                <label>Name<input type="text" name="name" required></label>
+                <label>Message<textarea name="message" rows="4" required></textarea></label>
+                <button class="btn primary" type="submit">Send</button>
+            </form>
+        {% endif %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">© <span id="year3"></span> RailEase</div>
+    </footer>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

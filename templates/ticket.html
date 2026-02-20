@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ticket Details</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="page-center">
+    <div class="ticket-card animated">
+        <div class="ticket-header">
+            <h2>Ticket</h2>
+            <div class="status">
+                {% if ticket %}
+                    <span class="badge">{{ ticket.status }}</span>
+                {% endif %}
+            </div>
+        </div>
+
+        {% if ticket %}
+            <div class="ticket-body">
+                <div class="row"><span class="label">PNR</span><span class="value">{{ pnr }}</span></div>
+                <div class="row"><span class="label">Name</span><span class="value">{{ ticket.name }}</span></div>
+                <div class="row"><span class="label">From</span><span class="value">{{ ticket.source }}</span></div>
+                <div class="row"><span class="label">To</span><span class="value">{{ ticket.destination }}</span></div>
+                <div class="row"><span class="label">Type</span><span class="value">{{ ticket.type }}</span></div>
+                <div class="row"><span class="label">Seat</span><span class="value">{{ ticket.seat_no or '—' }}</span></div>
+                <div class="row"><span class="label">Fare</span><span class="value">₹{{ ticket.price }}</span></div>
+            </div>
+        {% else %}
+            <div class="ticket-body">
+                <p class="not-found">Ticket not found. Please check the PNR and try again.</p>
+            </div>
+        {% endif %}
+
+        <div class="ticket-actions">
+            <button class="btn" onclick="goBack()">Go Back</button>
+        </div>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
